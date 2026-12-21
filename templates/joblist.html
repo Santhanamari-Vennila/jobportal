@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}All Jobs{% endblock %}
+
+{% block content %}
+
+
+<div class="section-header"><h2>All <span class="accent serif">jobs</span></h2></div>
+<div class="job-list">
+  {% for job in jobs %}
+    <div class="job-card">
+      <h3><a href="{% url 'jobdetail' job.id %}">{{ job.title }}</a></h3>
+      <div class="job-meta">
+        <span>{{ job.company.username }}</span>
+        <span>{{ job.location }}</span>
+        {% if job.salary %}<span>{{ job.salary }}</span>{% endif %}
+      </div>
+      <p class="job-description">{{ job.description|truncatewords:25 }}</p>
+      <div class="card-footer">
+        <small class="text-muted">Posted {{ job.created_at|timesince }} ago</small>
+        <a href="{% url 'jobdetail' job.id %}" class="btn btn-sm">View details</a>
+      </div>
+    </div>
+  {% empty %}
+    <p class="empty-text">No jobs posted yet.</p>
+  {% endfor %}
+</div>
+
+
+{% endblock %}

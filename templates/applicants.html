@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Applicants{% endblock %}
+
+{% block content %}
+
+
+<div class="section-header">
+  <h2>Applicants: <span class="accent serif">{{ job.title }}</span></h2>
+  <a href="{% url 'companyjobs' %}" class="btn btn-outline btn-sm">Back</a>
+</div>
+<div class="table-wrap">
+  <table class="data-table">
+    <thead><tr><th>Username</th><th>Applied on</th><th>Resume</th><th>Status</th><th>Action</th></tr></thead>
+      {% for a in applications %}
+      <tr>
+        <td>{{ a.seeker.username }}</td>
+        <td>{{ a.applied_at|date:"d M Y" }}</td>
+        <td><a href="{{ a.resume.url }}" target="_blank" class="btn btn-outline btn-sm">View resume</a></td>
+
+        <td>
+          {% if a.status == 'accepted' %}<span class="badge full-time">Accepted</span>
+          {% elif a.status == 'rejected' %}<span class="badge internship">Rejected</span>
+          {% else %}<span class="badge part-time">Pending</span>{% endif %}
+        </td>
+        <td>
+          <div style="display:flex; gap:8px;">
+            <form method="post" action="{% url 'updatestatus' a.id 'accepted' %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm">Accept</button>
+            </form>
+            <form method="post" action="{% url 'updatestatus' a.id 'rejected' %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline btn-sm">Reject</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="3" class="text-muted">No one has applied yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

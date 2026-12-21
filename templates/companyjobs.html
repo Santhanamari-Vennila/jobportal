@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}My Jobs{% endblock %}
+
+{% block content %}
+
+
+<div class="section-header">
+  <h2>My <span class="accent serif">jobs</span></h2>
+  <a href="{% url 'addjob' %}" class="btn btn-sm">+ Add job</a>
+</div>
+<div class="job-list">
+  {% for job in jobs %}
+    <div class="job-card">
+      <h3>{{ job.title }}</h3>
+      <div class="job-meta"><span>{{ job.location }}</span><span>{{ job.applications.count }} applicants</span></div>
+      <div class="card-footer">
+        <small class="text-muted">Posted {{ job.created_at|date:"d M Y" }}</small>
+        
+        <div>
+            <a href="{% url 'applicants' job.id %}" class="btn btn-sm">View applicants</a>
+            <a href="{% url 'editjob' job.id %}" class="btn btn-outline btn-sm">Edit</a>
+            <a href="{% url 'deletejob' job.id %}" class="btn btn-outline btn-sm">Delete</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="empty-text">You have not posted any job yet.</p>
+  {% endfor %}
+</div>
+
+
+{% endblock %}

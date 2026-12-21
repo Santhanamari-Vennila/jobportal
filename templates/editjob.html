@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Job{% endblock %}
+
+{% block content %}
+
+
+<div class="form-card">
+  <h2>Edit Job</h2>
+  <form action="{% url 'editjobprocess' job.id %}" method="POST">
+    {% csrf_token %}
+    <p><label for="title">Job title</label><input type="text" id="title" name="title" value="{{ job.title }}" required></p>
+    <p><label for="location">Location</label><input type="text" id="location" name="location" value="{{ job.location }}" required></p>
+    <p><label for="salary">Salary (optional)</label><input type="text" id="salary" name="salary" value="{{ job.salary }}"></p>
+    <p><label for="description">Description</label><textarea id="description" name="description" rows="5" required>{{ job.description }}</textarea></p>
+    <button type="submit" class="btn">Save changes</button>
+  </form>
+  <p class="form-footer"><a href="{% url 'companyjobs' %}">Cancel</a></p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}My Applications{% endblock %}
+
+{% block content %}
+
+
+<div class="section-header"><h2>My <span class="accent serif">applications</span></h2></div>
+<div class="job-list">
+  {% for a in applications %}
+    <div class="job-card">
+      <h3><a href="{% url 'jobdetail' a.job.id %}">{{ a.job.title }}</a></h3>
+      <div class="job-meta"><span>{{ a.job.company.username }}</span><span>Applied {{ a.applied_at|date:"d M Y" }}</span></div>
+      <div class="card-footer">
+        <span>Status:
+            {% if a.status == 'accepted' %}<span class="badge full-time">Accepted</span>
+            {% elif a.status == 'rejected' %}<span class="badge internship">Rejected</span>
+            {% else %}<span class="badge part-time">Pending</span>{% endif %}
+        </span>
+        <a href="{{ a.resume.url }}" target="_blank" class="btn btn-outline btn-sm">View my resume</a>
+        </div>
+    </div>
+
+  {% empty %}
+    <p class="empty-text">You have not applied to any job yet.</p>
+  
+    {% endfor %}
+</div>
+
+{% endblock %}

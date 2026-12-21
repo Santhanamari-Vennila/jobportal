@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - JobPortal{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="ring"></div>
+  <!-- <div class="label reveal">( 00 / Main page )</div> -->
+  <h1 class="reveal">Get hired<br><span class="accent serif">faster.</span></h1>
+  <p class="reveal">Companies post openings. Students apply with a resume and track the result, all in one place.</p>
+  <!-- <form class="hero-search reveal" method="get" action="#">
+    <input type="text" name="q" placeholder="Job title or keyword" aria-label="Job title">
+    <input type="text" name="location" placeholder="Location" aria-label="Location">
+    <button type="submit" class="btn">Search</button>
+  </form> -->
+
+  <div class="reveal">
+    <a href="{% url 'getregister' %}" class="btn btn-lg">Register</a>
+    <a href="{% url 'getlogin' %}" class="btn btn-secondary btn-lg">Login</a>
+  </div>
+
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Students meet companies <b class="accent">&#10022;</b></span>
+    <span>Students meet companies <b class="accent">&#10022;</b></span>
+    <span>Students meet companies <b class="accent">&#10022;</b></span>
+    <span>Students meet companies <b class="accent">&#10022;</b></span>
+    <span>Students meet companies <b class="accent">&#10022;</b></span>
+    <span>Students meet companies <b class="accent">&#10022;</b></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats reveal">
+  <div class="stat-item"><div class="value">{{ total_jobs|default:0 }}</div><div class="label">Active jobs</div></div>
+  <div class="stat-item"><div class="value">{{ total_companies|default:0 }}</div><div class="label">Companies</div></div>
+  <div class="stat-item"><div class="value">{{ total_students|default:0 }}</div><div class="label">Students</div></div>
+</section>
+
+<!-- LATEST JOBS -->
+<section class="reveal">
+  <div class="section-header" style="margin-top:0">
+    <h2>Open <span class="accent serif">positions</span></h2>
+    <a href="{% url 'joblist' %}" class="btn btn-outline btn-sm">View all jobs</a>
+  </div>
+
+  {% for job in featured_jobs %}
+    <a href="{% url 'jobdetail' job.id %}" class="row">
+      <span class="accent">{{ forloop.counter|stringformat:"02d" }}</span>
+      <span class="title">{{ job.title }}</span>
+      <span class="meta text-muted">{{ job.company.username }} &middot; {{ job.location }}</span>
+      <span class="arrow accent">&nearr;</span>
+    </a>
+  {% empty %}
+    <p class="empty-text">No jobs posted yet. Check back soon!</p>
+  {% endfor %}
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="creed reveal" style="margin-top:80px">
+  <h2 style="font-size:44px;margin-bottom:30px">Three <span class="accent serif">simple steps</span></h2>
+  <div><span class="accent">01</span><h3>Create an account</h3><p>Sign up as a job seeker or a company in a minute.</p></div>
+  <div><span class="accent">02</span><h3>Post or apply</h3><p>Companies post jobs. Job seekers apply with a resume.</p></div>
+  <div><span class="accent">03</span><h3>Track the status</h3><p>Companies review applicants and decide in one click.</p></div>
+</section>
+
+<!-- CTA -->
+<section class="cta reveal">
+  <h2>Ready for your<br><span class="accent serif">next move?</span></h2>
+  <p>Create a free account and apply today.</p>
+  <div class="cta-buttons">
+    <a href="{% url 'getregister' %}" class="btn btn-lg">Get started</a>
+    <a href="#" class="btn btn-secondary btn-lg">Login</a>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Company{% endblock %}
+
+{% block content %}
+<div class="form-card">
+  <h2>Welcome,  {{ request.session.username }}</h2>
+  <p class="text-muted">Post jobs and see who applied.</p>
+  <a href="{% url 'addjob' %}" class="btn">+ Add job</a>
+  <p class="form-footer"><a href="{% url 'companyjobs' %}">View my jobs</a></p>
+</div>
+{% endblock %}
